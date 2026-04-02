@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="my-3 mx-3">
+    <h1 class="text-3xl">This is the version 1</h1>
+
+
+
+    <script>
+        console.log("This is the version 1");
+        class HeightConverter {
+            convertToCm(meter) {
+                return meter * 100;
+            }
+
+            convertToInch(meter) {
+                return meter * 39.37;
+            }
+        }
+        class App {
+            constructor() {
+                this.converter = new HeightConverter();
+            }
+
+            run() {
+                let meter = 2;
+                console.log("Input meter:", meter);
+                console.log("CM:", this.converter.convertToCm(meter));
+                console.log("Inch:", this.converter.convertToInch(meter));
+            }
+        }
+
+        new App().run();
+
+
+
+
+
+        // This is the version 2
+
+        console.log("This is the version 2");
+        class MeterToCm {
+            convert(value) {
+                return value * 100;
+            }
+        }
+        class MeterToInch {
+            convert(value) {
+                return value * 39.37;
+            }
+        }
+        class App2 {
+            constructor(converter) {
+                this.converter = converter;
+            }
+
+            run() {
+                let meter = 20;
+                console.log("Input meter:", meter);
+                console.log("Result:", this.converter.convert(meter));
+            }
+        }
+        const cmApp = new App2(new MeterToCm());
+        cmApp.run();
+
+        const inchApp = new App2(new MeterToInch());
+        inchApp.run();
+
+    </script>
+</body>
+
+</html>
